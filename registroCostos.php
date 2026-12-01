@@ -8,6 +8,7 @@ session_start();
 ?>
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -20,6 +21,8 @@ session_start();
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <!-- Fuentes Google: Inter para tipografía corporativa y limpia -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Importamos Font Awesome icons para los iconos como flecha de Botón de volver al menu Principal-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
         body {
@@ -41,15 +44,21 @@ session_start();
         }
     </style>
 </head>
+
+
 <body class="text-slate-700 min-h-screen flex flex-col">
 
     <!-- HEADER / BARRA DE NAVEGACIÓN PRINCIPAL -->
-    <header class="bg-emerald-800 text-white shadow-md border-b border-emerald-900 sticky top-0 z-30">
+    <header class="bg-emerald-600 text-white shadow-md border-b border-emerald-900 sticky top-0 z-30">
+        
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            
             <div class="flex items-center space-x-3 cursor-pointer" onclick="irAlMenuPrincipal()">
-                <div class="bg-white/10 p-2 rounded-lg backdrop-blur-sm">
-                    <i data-lucide="sprout" class="w-6 h-6 text-emerald-300"></i>
+                
+                <div class="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center text-white shadow-lg">
+                        <img src="assets/LogoAgrocostosSL.png" alt="Logo Agrocostos" class="w-full h-full object-contain"> <!-- Logo AGROCOSTOS -->
                 </div>
+                
                 <div>
                     <h1 class="font-bold text-lg leading-tight tracking-wide">AGROCOSTOS</h1>
                     <p class="text-xs text-emerald-200">Sistema Agrícola de Gestión Financiera</p>
@@ -61,10 +70,17 @@ session_start();
                     <i data-lucide="calendar" class="w-3.5 h-3.5 mr-1.5"></i>
                     Ciclo: Año 1 (2025 - 2026)
                 </span>
-                <button onclick="irAlMenuPrincipal()" class="flex items-center text-xs bg-emerald-900 hover:bg-emerald-950 px-3 py-2 rounded-md transition-colors font-medium border border-emerald-700">
-                    <i data-lucide="home" class="w-4 h-4 mr-1"></i> Menú Principal
-                </button>
+                
+                <!-- Botón de volver al menu Principal -->
+                <div class="flex items-center gap-3">
+                    <a href="dashboard_admin.php" class="inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-slate-200 bg-slate-800 hover:bg-slate-700 hover:text-white rounded-lg border border-slate-700 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-agro-500">
+                        <i class="fa-solid fa-arrow-left"></i> <!-- Icono flecha -->
+                        <span>Volver al menú Principal</span>
+                    </a>
+                </div>
+            
             </div>
+        
         </div>
     </header>
 
