@@ -99,9 +99,9 @@ verificarRol(2); // Exclusivo para Operador / Generador
                         </p>
                     </div>
                     <div class="pt-5 mt-5 border-t border-slate-100">
-                        <a href="#" class="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold rounded-lg transition-colors">
+                         <a href="registroCostos.php" class="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold rounded-lg transition-colors">
                             <span>Capturar Costos</span>
-                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                         </a>
                     </div>
                 </div>

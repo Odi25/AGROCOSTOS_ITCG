@@ -3,8 +3,17 @@
 // SISTEMA AGROCOSTOS - Módulo de Registro de Costos (Año 1)
 // Conexión con el proyecto final y control de sesión
 // ============================================================================
-include 'conexion_db.php';
 session_start();
+require_once 'conexion_db.php';
+
+// Permitir acceso únicamente a Administrador (1) y Operador (2)
+if (!isset($_SESSION['id_rol']) || !in_array((int)$_SESSION['id_rol'], [1, 2])) {
+    header("Location: index.php?error=no_session");
+    exit();
+}
+
+// Definir el menú principal correspondiente según el rol activo
+$ruta_menu_principal = ((int)$_SESSION['id_rol'] === 1) ? 'dashboard_admin.php' : 'dashboard_usuario.php';
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -21,7 +30,7 @@ session_start();
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <!-- Fuentes Google: Inter para tipografía corporativa y limpia -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Importamos Font Awesome icons para los iconos como flecha de Botón de volver al menu Principal-->
+    <!-- Importamos Font Awesome icons para los iconos como flecha de Botón de volver al menu Principal -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
@@ -45,7 +54,6 @@ session_start();
     </style>
 </head>
 
-
 <body class="text-slate-700 min-h-screen flex flex-col">
 
     <!-- HEADER / BARRA DE NAVEGACIÓN PRINCIPAL -->
@@ -56,7 +64,7 @@ session_start();
             <div class="flex items-center space-x-3 cursor-pointer" onclick="irAlMenuPrincipal()">
                 
                 <div class="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center text-white shadow-lg">
-                        <img src="assets/LogoAgrocostosSL.png" alt="Logo Agrocostos" class="w-full h-full object-contain"> <!-- Logo AGROCOSTOS -->
+                    <img src="assets/LogoAgrocostosSL.png" alt="Logo Agrocostos" class="w-full h-full object-contain">
                 </div>
                 
                 <div>
@@ -71,10 +79,10 @@ session_start();
                     Ciclo: Año 1 (2025 - 2026)
                 </span>
                 
-                <!-- Botón de volver al menu Principal -->
+                <!-- Botón de volver al menú Principal -->
                 <div class="flex items-center gap-3">
-                    <a href="dashboard_admin.php" class="inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-slate-200 bg-slate-800 hover:bg-slate-700 hover:text-white rounded-lg border border-slate-700 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-agro-500">
-                        <i class="fa-solid fa-arrow-left"></i> <!-- Icono flecha -->
+                    <a href="<?php echo $ruta_menu_principal; ?>" class="inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-slate-200 bg-slate-800 hover:bg-slate-700 hover:text-white rounded-lg border border-slate-700 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <i class="fa-solid fa-arrow-left"></i>
                         <span>Volver al menú Principal</span>
                     </a>
                 </div>
@@ -293,7 +301,7 @@ session_start();
                 <i data-lucide="check" class="w-6 h-6"></i>
             </div>
             <h3 class="text-lg font-bold text-center text-slate-800">¡Proyección Guardada con Éxito!</h3>
-            <p class="text-xs text-slate-500 text-center mt-1">Los datos correspondientes al **Año 1** se han almacenado correctamente en el sistema **AGROCOSTOS**.</p>
+            <p class="text-xs text-slate-500 text-center mt-1">Los datos correspondientes al <strong>Año 1</strong> se han almacenado correctamente en el sistema <strong>AGROCOSTOS</strong>.</p>
             
             <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 mt-4 space-y-2 text-xs">
                 <div class="flex justify-between text-slate-600">
@@ -314,9 +322,9 @@ session_start();
                 <button onclick="generarPDF()" class="w-full py-2.5 px-4 bg-red-50 text-red-700 font-semibold rounded-lg hover:bg-red-100 transition-colors flex items-center justify-center text-xs gap-2 border border-red-200">
                     <i data-lucide="download" class="w-4 h-4"></i> Descargar Comprobante en PDF
                 </button>
-                <button onclick="irAlMenuPrincipal()" class="w-full py-2.5 px-4 bg-emerald-600 text-white font-semibold rounded-lg hover:bg-emerald-700 transition-colors text-xs flex items-center justify-center gap-2">
+                <a href="<?php echo $ruta_menu_principal; ?>" class="w-full py-2.5 px-4 bg-emerald-600 text-white font-semibold rounded-lg hover:bg-emerald-700 transition-colors text-xs flex items-center justify-center gap-2">
                     <i data-lucide="home" class="w-4 h-4"></i> Ir al Menú Principal
-                </button>
+                </a>
             </div>
         </div>
     </div>
@@ -606,7 +614,7 @@ session_start();
         }
 
         function irAlMenuPrincipal() {
-            window.location.href = "menu.php";
+            window.location.href = "<?php echo $ruta_menu_principal; ?>";
         }
 
         function formatearMoneda(cantidad) {
