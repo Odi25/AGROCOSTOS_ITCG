@@ -4,6 +4,7 @@ verificarRol(2); // Exclusivo para Usuario del Sistema
 ?>
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -25,6 +26,7 @@ verificarRol(2); // Exclusivo para Usuario del Sistema
         .card a { display: inline-block; margin-top: 10px; color: var(--verde-oscuro); font-weight: bold; text-decoration: none; }
     </style>
 </head>
+
 <body>
 
     <header>

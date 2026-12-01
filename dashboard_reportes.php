@@ -4,6 +4,7 @@ verificarRol(3); // Exclusivo para admin.reportes
 ?>
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -25,12 +26,14 @@ verificarRol(3); // Exclusivo para admin.reportes
         .card a { display: inline-block; margin-top: 10px; color: var(--verde-oscuro); font-weight: bold; text-decoration: none; }
     </style>
 </head>
+
 <body>
 
     <header>
         <div>
             <h2>AGROCOSTOS — Consulta y Reportes</h2>
         </div>
+        
         <div>
             Bienvenido, <strong><?php echo $_SESSION['nombre_completo']; ?></strong> (admin.reportes)
             <a href="logout.php" class="btn-logout" style="margin-left:15px;">Cerrar Sesión</a>

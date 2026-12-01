@@ -16,8 +16,10 @@ if (isset($_SESSION['id_rol'])) {
     }
 }
 ?>
+
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -38,6 +40,7 @@ if (isset($_SESSION['id_rol'])) {
         }
     </style>
 </head>
+
 <body class="text-slate-700 min-h-screen flex flex-col justify-between">
 
     <!-- FRANJA SUPERIOR INSTITUCIONAL -->
@@ -48,16 +51,21 @@ if (isset($_SESSION['id_rol'])) {
         <div class="w-full max-w-md bg-white rounded-2xl border border-slate-200 card-shadow overflow-hidden">
             
             <!-- CABECERA CON LOGOTIPOS INSTITUCIONALES -->
-            <div class="px-6 pt-6 pb-4 bg-slate-50/70 border-b border-slate-100">
+            <div class="px-6 pt-3 pb-2 bg-slate-50/70 border-b border-slate-100"><!-- pt,pb padding superir e inferior del formulario -->
+                
+                <!-- Logotipos institucionales superiores más grandes y sin fondo -->
                 <div class="flex items-center justify-between gap-4 mb-5">
-                    <img src="assets/logo_tecnm.png" alt="TecNM" class="h-10 object-contain">
-                    <img src="assets/logo_tecnm_cdguzman.png" alt="TecNM Campus Ciudad Guzmán" class="h-10 object-contain">
+                    <img src="assets/LogoTecnmChico.png" alt="TecNM" class="h-14 w-auto object-contain">
+                    <img src="assets/LogoTecCdGuzman.png" alt="TecNM Campus Ciudad Guzmán" class="h-14 w-auto object-contain">
                 </div>
 
+                <!-- Logotipo principal de AGROCOSTOS -->
                 <div class="flex flex-col items-center text-center">
-                    <div class="w-12 h-12 rounded-xl bg-emerald-800 text-emerald-300 flex items-center justify-center shadow-sm mb-3">
-                        <i data-lucide="sprout" class="w-7 h-7"></i>
+                    
+                    <div>
+                        <img src="assets/LogoAgrocostos.png" alt="Logo Agrocostos" class="h-44 w-auto object-contain"> <!-- h modifica altura de la imagen, w auto dejamos que la anchura sea automatica -->
                     </div>
+                    
                     <h1 class="text-xl font-bold text-slate-800 tracking-wide">AGROCOSTOS</h1>
                     <p class="text-xs text-slate-500 mt-0.5">Sistema Agrícola de Gestión Financiera</p>
                 </div>
