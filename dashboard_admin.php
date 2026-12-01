@@ -21,6 +21,7 @@ if ($res = $conn->query("SELECT COUNT(*) AS total FROM usuarios")) {
 ?>
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -41,15 +42,19 @@ if ($res = $conn->query("SELECT COUNT(*) AS total FROM usuarios")) {
         }
     </style>
 </head>
+
+
 <body class="text-slate-700 min-h-screen flex flex-col">
 
     <!-- HEADER PRINCIPAL (Mismo estilo que registro_agrocostos.html) -->
-    <header class="bg-emerald-800 text-white shadow-md border-b border-emerald-900 sticky top-0 z-30">
+    <header class="bg-emerald-600 text-white shadow-md border-b border-emerald-900 sticky top-0 z-30">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <div class="flex items-center space-x-3">
-                <div class="bg-white/10 p-2 rounded-lg backdrop-blur-sm">
-                    <i data-lucide="sprout" class="w-6 h-6 text-emerald-300"></i>
+                
+                <div class="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center shadow-lg">
+                    <img src="assets/LogoAgrocostosSL.png" alt="Logo Agrocostos" class="w-full h-full object-contain">
                 </div>
+
                 <div>
                     <h1 class="font-bold text-lg leading-tight tracking-wide">AGROCOSTOS</h1>
                     <p class="text-xs text-emerald-200">Sistema Agrícola de Gestión Financiera • TecNM Cd. Guzmán</p>
@@ -89,9 +94,9 @@ if ($res = $conn->query("SELECT COUNT(*) AS total FROM usuarios")) {
                         <i data-lucide="users" class="w-4 h-4 text-slate-400"></i>
                         Usuarios y Roles (RBAC)
                     </a>
-                    <a href="registro_agrocostos.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
+                    <a href="registroCostos.php" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
                         <i data-lucide="file-spreadsheet" class="w-4 h-4 text-slate-400"></i>
-                        Registro de Costos (Año 1)
+                        Registro de Costos
                     </a>
                     <a href="cultivos.php" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
                         <i data-lucide="trees" class="w-4 h-4 text-slate-400"></i>
@@ -178,7 +183,9 @@ if ($res = $conn->query("SELECT COUNT(*) AS total FROM usuarios")) {
                             Accesos Directos de Administración
                         </h3>
                     </div>
+
                     <div class="divide-y divide-slate-100 text-xs">
+                        
                         <div class="p-4 flex items-center justify-between hover:bg-slate-50 transition-colors">
                             <div>
                                 <p class="font-semibold text-slate-800">Control de Usuarios y Permisos</p>
@@ -248,4 +255,5 @@ if ($res = $conn->query("SELECT COUNT(*) AS total FROM usuarios")) {
         });
     </script>
 </body>
+
 </html>

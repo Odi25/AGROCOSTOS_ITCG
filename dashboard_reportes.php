@@ -4,66 +4,185 @@ verificarRol(3); // Exclusivo para admin.reportes
 ?>
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AGROCOSTOS - Módulo de Reportes</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Iconos Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Tipografía Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --verde-primario: #2E7D32;
-            --verde-oscuro: #1B5E20;
-            --fondo: #F4F9F4;
-            --blanco: #FFFFFF;
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f6f9;
         }
-        body { font-family: 'Arial', sans-serif; background-color: var(--fondo); margin: 0; padding: 0; }
-        header { background-color: var(--verde-primario); color: var(--blanco); padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
-        .btn-logout { background-color: #D32F2F; color: white; padding: 8px 15px; border-radius: 4px; text-decoration: none; font-weight: bold; }
-        .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
-        .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 20px; }
-        .card { background: var(--blanco); border-radius: 8px; padding: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-left: 5px solid var(--verde-primario); }
-        .card h3 { color: var(--verde-primario); margin-bottom: 10px; }
-        .card a { display: inline-block; margin-top: 10px; color: var(--verde-oscuro); font-weight: bold; text-decoration: none; }
+        .card-shadow {
+            box-shadow: 0 4px 18px 0 rgba(0, 0, 0, 0.04);
+        }
     </style>
 </head>
-<body>
 
-    <header>
-        <div>
-            <h2>AGROCOSTOS — Consulta y Reportes</h2>
-        </div>
-        <div>
-            Bienvenido, <strong><?php echo $_SESSION['nombre_completo']; ?></strong> (admin.reportes)
-            <a href="logout.php" class="btn-logout" style="margin-left:15px;">Cerrar Sesión</a>
-        </div>
-    </header>
+<body class="text-slate-700 min-h-screen flex flex-col justify-between">
 
-    <div class="container">
-        <h1>Centro de Consultas y Reportes Financieros</h1>
-        <p>Visualización de proyecciones, rentabilidad por cultivo y análisis de costos por hectárea.</p>
-
-        <div class="card-grid">
-            <div class="card">
-                <h3>Reporte General de Costos</h3>
-                <p>Resumen detallado de costos fijos y variables por temporada.</p>
-                <a href="#">Generar Reporte &rarr;</a>
-            </div>
-            <div class="card">
-                <h3>Costo por Hectárea</h3>
-                <p>Cálculo analítico del costo unitario por cultivo y parcela.</p>
-                <a href="#">Ver Análisis &rarr;</a>
-            </div>
-            <div class="card">
-                <h3>Proyección de Rentabilidad</h3>
-                <p>Simulador de punto de equilibrio según rendimiento de cosecha.</p>
-                <a href="#">Simular Proyección &rarr;</a>
-            </div>
-            <div class="card">
-                <h3>Exportación / Impresión</h3>
-                <p>Descarga de reportes en PDF/Excel para firma y entrega institucional.</p>
-                <a href="#">Exportar Documentos &rarr;</a>
+    <div>
+        <!-- BARRA SUPERIOR VERDE INSTITUCIONAL -->
+        <header class="bg-emerald-600 text-white shadow-sm sticky top-0 z-30">
+            <div class="w-full px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+                
+                <!-- Logotipo y Título -->
+            <div class="flex items-center gap-3">
+                <img src="assets/LogoAgrocostos.png" 
+                    alt="Logo AGROCOSTOS" 
+                    class="w-10 h-10 rounded-xl object-cover shadow-sm">
+            <div>
+                    <span class="font-bold text-base sm:text-lg tracking-wide block leading-tight">AGROCOSTOS</span>
+                    <span class="text-[11px] text-emerald-50 block">Sistema Agrícola de Gestión Financiera • TecNM Cd. Guzmán</span>
             </div>
         </div>
+
+                <!-- Insignia de Rol y Botón Cerrar Sesión -->
+                <div class="flex items-center gap-3">
+                    <div class="hidden sm:flex items-center gap-1.5 bg-emerald-700/80 border border-emerald-500/50 text-white text-xs font-medium px-3.5 py-1.5 rounded-full">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-200"></i>
+                        <span>Consulta / Reportes</span>
+                    </div>
+
+                    <a href="logout.php" class="inline-flex items-center gap-1.5 px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-xs font-semibold rounded-lg shadow-sm transition-colors">
+                        <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                        <span>Cerrar Sesión</span>
+                    </a>
+                </div>
+
+            </div>
+        </header>
+
+        <!-- CONTENEDOR PRINCIPAL -->
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 py-7">
+            
+            <!-- TARJETA DE BIENVENIDA Y TÍTULO DE SECCIÓN -->
+            <div class="bg-white rounded-2xl border border-slate-200 card-shadow p-6 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2.5">
+                        <i data-lucide="bar-chart-3" class="w-5 h-5 text-emerald-600"></i>
+                        <h1 class="text-lg sm:text-xl font-bold text-slate-800 tracking-tight">
+                            Centro de Consultas y Reportes Financieros
+                        </h1>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                        Bienvenido, <strong class="text-slate-700"><?php echo htmlspecialchars($_SESSION['nombre_completo'] ?? 'admin.reportes'); ?></strong>. Visualización de proyecciones, rentabilidad por cultivo y análisis de costos por hectárea.
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-2 text-xs text-slate-500 bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200/80">
+                    <i data-lucide="database" class="w-4 h-4 text-emerald-600"></i>
+                    <span>BD: <strong class="text-slate-700">agrocostos_db</strong></span>
+                </div>
+            </div>
+
+            <!-- CUADRÍCULA DE MÓDULOS DE REPORTE -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                
+                <!-- Tarjeta 1 -->
+                <div class="bg-white rounded-2xl border border-slate-200 card-shadow p-6 flex flex-col justify-between hover:border-emerald-500/50 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Finanzas</span>
+                            <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-600"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-800 mb-1.5">Reporte General de Costos</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            Resumen detallado de costos fijos y variables por temporada.
+                        </p>
+                    </div>
+                    <div class="pt-5 mt-5 border-t border-slate-100">
+                        <a href="#" class="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold rounded-lg transition-colors">
+                            <span>Generar Reporte</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2 -->
+                <div class="bg-white rounded-2xl border border-slate-200 card-shadow p-6 flex flex-col justify-between hover:border-emerald-500/50 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Superficie</span>
+                            <i data-lucide="calculator" class="w-4 h-4 text-emerald-600"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-800 mb-1.5">Costo por Hectárea</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            Cálculo analítico del costo unitario por cultivo y parcela.
+                        </p>
+                    </div>
+                    <div class="pt-5 mt-5 border-t border-slate-100">
+                        <a href="#" class="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold rounded-lg transition-colors">
+                            <span>Ver Análisis</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3 -->
+                <div class="bg-white rounded-2xl border border-slate-200 card-shadow p-6 flex flex-col justify-between hover:border-emerald-500/50 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Simulador</span>
+                            <i data-lucide="trending-up" class="w-4 h-4 text-emerald-600"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-800 mb-1.5">Proyección de Rentabilidad</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            Simulador de punto de equilibrio según rendimiento de cosecha.
+                        </p>
+                    </div>
+                    <div class="pt-5 mt-5 border-t border-slate-100">
+                        <a href="#" class="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold rounded-lg transition-colors">
+                            <span>Simular Proyección</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 4 -->
+                <div class="bg-white rounded-2xl border border-slate-200 card-shadow p-6 flex flex-col justify-between hover:border-emerald-500/50 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Documentos</span>
+                            <i data-lucide="printer" class="w-4 h-4 text-emerald-600"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-800 mb-1.5">Exportación / Impresión</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            Descarga de reportes en PDF/Excel para firma y entrega institucional.
+                        </p>
+                    </div>
+                    <div class="pt-5 mt-5 border-t border-slate-100">
+                        <a href="#" class="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold rounded-lg transition-colors">
+                            <span>Exportar Documentos</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </main>
     </div>
 
+    <!-- PIE DE PÁGINA INSTITUCIONAL -->
+    <footer class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-4 border-t border-slate-200/80 flex items-center justify-between text-[11px] text-slate-400">
+        <span class="flex items-center gap-1">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600"></i>
+            Acceso seguro RBAC • Nivel 3 (Consulta)
+        </span>
+        <span>TecNM Cd. Guzmán • 2026</span>
+    </footer>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+        });
+    </script>
 </body>
 </html>

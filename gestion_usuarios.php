@@ -149,16 +149,23 @@ while ($u = $usuarios_result->fetch_assoc()) {
     elseif ((int)$u['id_rol'] === 3) $statRol3++;
 }
 ?>
+
+
 <!DOCTYPE html>
 <html lang="es" class="h-full bg-slate-50">
+
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AGROCOSTOS - Módulo de Gestión de Usuarios</title>
+    
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    
     <!-- Font Awesome icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
     <!-- Google Fonts Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -194,32 +201,38 @@ while ($u = $usuarios_result->fetch_assoc()) {
         ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
     </style>
 </head>
+
+
 <body class="h-full font-sans text-slate-800 antialiased flex flex-col min-h-screen">
 
     <!-- Top Navigation Bar / Banner de Integración -->
-    <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30 shadow-md">
+    <header class="bg-emerald-600 text-white border-b border-slate-800 sticky top-0 z-30 shadow-md">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
                 <!-- Branding AGROCOSTOS -->
                 <div class="flex items-center space-x-3">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-agro-600 to-emerald-400 flex items-center justify-center text-white shadow-lg shadow-agro-600/30">
-                        <i class="fa-solid fa-seedling text-xl"></i>
+
+                    <div class="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center text-white shadow-lg">
+                        <img src="assets/LogoAgrocostosSL.png" alt="Logo Agrocostos" class="w-full h-full object-contain"> <!-- Logo AGROCOSTOS -->
                     </div>
+                    
                     <div>
                         <span class="font-bold text-lg tracking-tight text-white flex items-center gap-2">
                             AGROCOSTOS <span class="text-xs px-2 py-0.5 rounded-full bg-agro-500/20 text-agro-400 font-medium border border-agro-500/30">Admin</span>
                         </span>
-                        <p class="text-xs text-slate-400">Plataforma de Cálculo y Proyección Agrícola</p>
+                        <p class="text-xs text-emerald-200">Plataforma de Cálculo y Proyección Agrícola</p> <!-- text-emerald-200 para que sea el mismo verde en el banner -->
                     </div>
+
                 </div>
 
-                <!-- Botón de Retorno al Menú Principal -->
+                <!-- Botón de volver al menu Principal -->
                 <div class="flex items-center gap-3">
                     <a href="dashboard_admin.php" class="inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-slate-200 bg-slate-800 hover:bg-slate-700 hover:text-white rounded-lg border border-slate-700 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-agro-500">
                         <i class="fa-solid fa-arrow-left"></i>
-                        <span>Volver al Menú Principal</span>
+                        <span>Volver al menú Principal</span>
                     </a>
                 </div>
+
             </div>
         </div>
     </header>

@@ -1,5 +1,5 @@
 <?php
-require_once _DIR_ . '/conexion_db.php';
+require_once __DIR__ . '/conexion_db.php';
 
 // Asegurar que la columna soporte los 60 caracteres del hash Bcrypt
 $conn->query("ALTER TABLE usuarios MODIFY password_hash VARCHAR(255) NOT NULL");
